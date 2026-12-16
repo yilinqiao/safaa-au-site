@@ -1,13 +1,13 @@
 ---
 import { cityZh, formatDate, type EventItem, type Locale } from '../data/site';
 const { event, locale } = Astro.props as { event: EventItem; locale: Locale };
-const href = `${locale === 'zh' ? '/zh' : ''}/events/${event.slug}/`;
+const href = `${import.meta.env.BASE_URL.replace(/\/$/, '')}${locale === 'zh' ? '/zh' : ''}/events/${event.slug}/`;
 const city = locale === 'zh' ? cityZh[event.city] : event.city;
 ---
 <a class="event-card" data-city={event.city} href={href}>
   <div class:list={['event-image', !event.image && 'event-cover']} data-cover-city={event.city}>
     {event.image
-      ? <img src={event.image} alt={locale === 'zh' ? event.imageAltZh : event.imageAlt} loading="lazy" />
+      ? <img src={import.meta.env.BASE_URL.replace(/\/$/, '') + event.image} alt={locale === 'zh' ? event.imageAltZh : event.imageAlt} loading="lazy" />
       : <div class="cover-inner" aria-hidden="true"><span>SAFAA</span><strong>{event.city}</strong><i></i></div>}
     <span class="pill">{city}</span>
   </div>
