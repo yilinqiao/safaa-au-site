@@ -10,7 +10,7 @@ const city = locale === 'zh' ? cityZh[event.city] : event.city;
 <BaseLayout locale={locale} title={`${title} — SAFAA`} description={summary}>
   <section class="page-hero"><div class="wrap"><p class="detail-kicker">{city} <span aria-hidden="true">/</span> {locale === 'zh' ? event.typeZh : event.type}</p><h1>{title}</h1><p>{formatDate(event.date, locale)}</p></div></section>
   <section class="section"><div class="wrap split detail-split">
-    <img class="about-image" src={event.image} alt={locale === 'zh' ? event.imageAltZh : event.imageAlt} />
+    <img class="about-image" src={import.meta.env.BASE_URL.replace(/\/$/, '') + event.image} alt={locale === 'zh' ? event.imageAltZh : event.imageAlt} />
     <div class="prose"><p class="detail-date">{formatDate(event.date, locale)} · {city}</p><h2>{locale === 'zh' ? '活动介绍与小记' : 'About this activity'}</h2><p>{summary}</p><p>{detail}</p><a class="button button-dark" href={event.sourceUrl || activityBoard} rel="noreferrer">{locale === 'zh' ? '查看公开活动看板' : 'View the public activity board'}</a></div>
   </div></section>
 </BaseLayout>
