@@ -26,4 +26,4 @@ Edit `src/data/site.ts` for activities and bilingual copy. Add an approved poste
 
 ## Deployment
 
-The output is static (`dist/`). Pushes to `main` deploy through GitHub Pages using `.github/workflows/deploy.yml`. The production site is configured for `https://safaa-au.site` with `public/CNAME`. Domain renewal must be handled in Hostinger separately.
+The output is static (`dist/`). Pushes to `main` deploy through GitHub Pages using `.github/workflows/deploy.yml`. The production site uses `https://yilinqiao.github.io/safaa-au-site/` with GitHub Actions as the Pages source. No custom domain is required.
